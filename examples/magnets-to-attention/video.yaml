@@ -1,0 +1,26 @@
+title: How Magnets Learned to Remember
+author: Explainer Studio
+voice:
+  backend: kokoro
+  voice: am_michael
+  speed: 0.98
+pronounce:          # spoken form only; captions keep the original spelling
+  Ising: Eezing
+  Onsager: Onsahgger
+  Krotov: Krohtoff
+  Ramsauer: Ramzauer
+  Gutfreund: Gootfroynd
+  xi: zye           # otherwise read as "Roman eleven"
+  softmax: soft max
+scenes:
+  - {file: scenes/s01_hook.py, scene: Hook, chapter: A picture that repairs itself}
+  - {file: scenes/s02_magnets.py, scene: Magnets, chapter: The Ising model}
+  - {file: scenes/s02_magnets.py, scene: Cooling, chapter: Order from noise}
+  - {file: scenes/s03_landscape.py, scene: Valleys, chapter: Memory as a landscape}
+  - {file: scenes/s04_hopfield.py, scene: Descent, chapter: Why the energy always falls}
+  - {file: scenes/s04_hopfield.py, scene: Storing, chapter: Writing a memory}
+  - {file: scenes/s05_recall.py, scene: Recall, chapter: Recall in ten lines of code}
+  - {file: scenes/s06_capacity.py, scene: Capacity, chapter: "How much fits?"}
+  - {file: scenes/s07_attention.py, scene: Sharper, chapter: A sharper energy}
+  - {file: scenes/s07_attention.py, scene: Attention, chapter: Attention is memory recall}
+  - {file: scenes/s08_recap.py, scene: Outro, chapter: Recap}

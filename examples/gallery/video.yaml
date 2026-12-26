@@ -1,0 +1,11 @@
+title: Component gallery
+author: Explainer Studio
+voice: {backend: silent}
+scenes:
+  - {file: scenes/equations.py, scene: Equations, chapter: Equations}
+  - {file: scenes/diffusion.py, scene: Diffusion, chapter: Diffusion (after the DDPM video)}
+  - {file: scenes/simulations.py, scene: Pendulums, chapter: Chaos}
+  - {file: scenes/simulations.py, scene: Waves, chapter: Waves}
+  - {file: scenes/simulations.py, scene: Particles, chapter: Particles}
+  - {file: scenes/learning.py, scene: Learning, chapter: Learning}
+  - {file: scenes/learning.py, scene: Landscape, chapter: 3D surfaces}

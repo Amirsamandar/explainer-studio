@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "explainer-studio"
+version = "0.1.0"
+description = "Long, narrated science videos from code: Manim scenes, synced voice, simulations, and checks an AI assistant can act on."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = ["manim>=0.20", "numpy", "scipy", "matplotlib", "scikit-image", "pillow", "pyyaml"]
+
+[project.optional-dependencies]
+voice = ["kokoro-onnx>=0.7"]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+explainer = "explainer.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/explainer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: renders video (needs LaTeX and ffmpeg)"]
+
+[tool.ruff]
+line-length = 140

@@ -1,0 +1,15 @@
+title: "TITLE"
+author: ""
+
+voice:
+  backend: kokoro        # kokoro (free, offline) | elevenlabs | recorded | command | silent
+  voice: am_michael      # try af_heart, bm_george, bf_emma
+  speed: 0.98
+
+pronounce: {}            # e.g. {Ising: Eezing}; captions keep the original spelling
+
+# music: {file: assets/track.mp3, volume_db: -24, duck_db: 8}
+
+scenes:                  # one idea per scene, 40 to 100 seconds each
+  - {file: scenes/s01_hook.py, scene: Hook, chapter: "The question"}
+  - {file: scenes/s02_idea.py, scene: Idea, chapter: "The idea"}
