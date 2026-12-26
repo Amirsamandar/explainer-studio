@@ -46,8 +46,8 @@ class Diffusion(ExplainerScene):
         mu = ValueTracker(-2.0)
         q = density(ax, lambda x: gaussian(x, 1, 0.8), color=B)
         p = always_redraw(lambda: density(ax, lambda x: gaussian(x, mu.get_value(), 0.8)))
-        g = Gauge(r"$D_{KL}(q\|p)$", top=8.0).to_edge(RIGHT, buff=1.6)
         kl = lambda m: (m - 1) ** 2 / (2 * 0.8**2)  # equal variances
+        g = Gauge(r"$D_{KL}(q\|p)$", top=8.0, value=kl(-2.0)).to_edge(RIGHT, buff=1.6)
         g.tracker.add_updater(lambda t: t.set_value(kl(mu.get_value())))
         self.add(g.tracker)
         with self.say("The gauge shows the divergence between two bells as one slides over the other."):

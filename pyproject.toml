@@ -8,12 +8,30 @@ version = "0.1.0"
 description = "Long, narrated science videos from code: Manim scenes, synced voice, simulations, and checks an AI assistant can act on."
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.10"
+requires-python = ">=3.11"
+authors = [{ name = "Amirhossein Samandar" }]
+keywords = ["manim", "animation", "education", "physics", "machine-learning", "text-to-speech", "video"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
 dependencies = ["manim>=0.20", "numpy", "scipy", "matplotlib", "scikit-image", "pillow", "pyyaml"]
 
 [project.optional-dependencies]
 voice = ["kokoro-onnx>=0.7"]
 dev = ["pytest", "ruff"]
+
+[project.urls]
+Homepage = "https://github.com/Amirsamandar/explainer-studio"
+Issues = "https://github.com/Amirsamandar/explainer-studio/issues"
+Changelog = "https://github.com/Amirsamandar/explainer-studio/blob/main/CHANGELOG.md"
 
 [project.scripts]
 explainer = "explainer.cli:main"
@@ -26,4 +44,14 @@ testpaths = ["tests"]
 markers = ["slow: renders video (needs LaTeX and ffmpeg)"]
 
 [tool.ruff]
-line-length = 140
+line-length = 160
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E731", "E741"]   # short lambdas and l, I, O are normal in maths code
+
+[tool.ruff.lint.per-file-ignores]
+"src/explainer/__init__.py" = ["F401", "F403"]
+"examples/**" = ["E501", "F403", "F405"]              # scenes use `from explainer import *`, as Manim scenes do
+"src/explainer/template/**" = ["F403", "F405"]
+"tests/test_render.py" = ["F403", "F405"]

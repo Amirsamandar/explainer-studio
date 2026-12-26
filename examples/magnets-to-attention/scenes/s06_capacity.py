@@ -12,7 +12,7 @@ class Capacity(ExplainerScene):
         d = Derivation(self, top=3.0, left=-6.1, buff=0.55, size=42)
         with self.say("Start the network exactly on memory number one, and look at the vote each pixel receives. [[split]] It splits into two parts. "
                       "[[sig]] The first is the memory itself. That is the signal. [[noi]] The second is interference from all the other memories.") as v:
-            first = d.line(r"h_i = \frac{1}{N} \sum_{\mu} \xi_i^{\mu} \sum_j \xi_j^{\mu}\, \xi_j^{1}")
+            d.line(r"h_i = \frac{1}{N} \sum_{\mu} \xi_i^{\mu} \sum_j \xi_j^{\mu}\, \xi_j^{1}")
             v.at("split")
             e = d.line(r"h_i = \xi_i^{1} + \frac{1}{N} \sum_{\mu \neq 1} \sum_{j} \xi_i^{\mu}\, \xi_j^{\mu}\, \xi_j^{1}")
             v.at("sig")

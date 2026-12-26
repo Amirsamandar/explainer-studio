@@ -67,7 +67,9 @@ def density(ax: Axes, f, color=style.A, opacity: float = 0.5, n: int = 220) -> V
 class Gauge(VGroup):
     """The vertical bar the DDPM video uses for the KL divergence: a number you can see.
 
-    g = Gauge("D_{KL}", top=2.0);  self.play(g.to(1.3))
+    g = Gauge("$D_{KL}$", top=2.0);  self.play(g.to(1.3))
+
+    Pass value= when it should not start empty: updaters rest while something fades in.
     """
 
     def __init__(self, label: str, top: float = 1.0, value: float = 0.0, height: float = 2.4, color=style.KEY, decimals: int = 1):

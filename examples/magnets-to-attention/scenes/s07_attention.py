@@ -81,7 +81,6 @@ class Attention(ExplainerScene):
         q0 = damage(X[1], 0.3, 1)
         old, _ = sim.cached(sim.hopfield_recall)(sim.hebb(X), q0, sweeps=8, every=N, seed=0)
         beta = 32 / N
-        weights = sim.softmax(beta * (X @ q0))
         new = np.sign(sim.modern_hopfield_step(X, q0, beta))
         assert np.array_equal(new, X[1]) and np.mean(old[-1] * X[1]) < 0.6, "the narration depends on these results"
 

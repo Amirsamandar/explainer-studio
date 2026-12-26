@@ -26,7 +26,7 @@ def main() -> None:
     os.environ.update(EXPLAINER_PROJECT=str(root), EXPLAINER_OUT=str(out), EXPLAINER_MODE=a.mode)
     os.chdir(root)
 
-    from manim import config, tempconfig
+    from manim import tempconfig
     dims, fps = a.size.split("@")
     w, h = map(int, dims.split("x"))
     settings = dict(pixel_width=w, pixel_height=h, frame_rate=int(fps), media_dir=str(out / "media"), tex_dir=a.tex,
@@ -49,7 +49,6 @@ def main() -> None:
             meta = json.loads((out / "scene.json").read_text())
             meta["movie"] = str(movie)
             (out / "scene.json").write_text(json.dumps(meta, indent=1))
-    _ = config
 
 
 if __name__ == "__main__":

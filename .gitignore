@@ -1,6 +1,7 @@
 build/
 !src/explainer/build.py
 media/
+!docs/media/
 dist/
 __pycache__/
 *.egg-info/

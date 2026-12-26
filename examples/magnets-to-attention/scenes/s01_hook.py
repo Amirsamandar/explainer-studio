@@ -6,7 +6,7 @@ class Hook(ExplainerScene):
         X = np.array(list(pictures().values()))
         s0 = damage(X[1], 0.3, 1)
         states, _ = sim.hopfield_recall(sim.hebb(X), s0, sweeps=1, every=8, seed=3)
-        clean, f = picture_field(X[1], 5), picture_field(X[1], 5)
+        f = picture_field(X[1], 5)
 
         with self.say("Here is a picture. [[hurt]] And here is the same picture after three out of every ten pixels "
                       "have been flipped at random.") as v:

@@ -30,7 +30,7 @@ work="$engine"
 if [ ! -w "$engine" ]; then work="$(mktemp -d)/engine"; cp -r "$engine" "$work"; fi
 edit=""; [ -d "$engine/.git" ] && edit="-e"
 if command -v uv >/dev/null; then
-  [ -x "$venv/bin/python" ] || uv venv -q --python ">=3.10,<3.14" "$venv"
+  [ -x "$venv/bin/python" ] || uv venv -q --python ">=3.11,<3.14" "$venv"
   uv pip install -q --python "$venv/bin/python" $edit "$work[voice,dev]"
 else
   [ -x "$venv/bin/python" ] || python3 -m venv "$venv"

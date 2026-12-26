@@ -104,7 +104,7 @@ def cmd_doctor(a) -> int:
         nonlocal ok
         ok &= bool(good)
         print(f"  {'ok     ' if good else 'MISSING'} {name:<16}{detail}")
-    row(sys.version_info >= (3, 10), "python", sys.version.split()[0])
+    row(sys.version_info >= (3, 11), "python", sys.version.split()[0])
     for tool, why in (("ffmpeg", "joins clips and sound"), ("ffprobe", "comes with ffmpeg"), ("latex", "typesets equations"),
                       ("dvisvgm", "turns equations into shapes")):
         row(shutil.which(tool), tool, shutil.which(tool) or why)

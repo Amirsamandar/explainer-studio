@@ -1,48 +1,81 @@
 # Explainer Studio
 
-Long, narrated science videos from code: equations, derivations, plots, live simulations, code walkthroughs and voice, from physics to machine learning. Built so that an AI assistant can do most of the work and check its own results.
+[![tests](https://github.com/Amirsamandar/explainer-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/Amirsamandar/explainer-studio/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 
-It turns the code behind Deepia's [DDPM video](https://github.com/ytdeepia/DDPM) into a reusable engine, adds effects ported from 3Blue1Brown's [ManimGL](https://github.com/3b1b/manim), and supplies what the original left out: the voice, the timing and the pipeline for videos of 10 minutes and more. See [CREDITS.md](CREDITS.md).
+**Make long, narrated science videos from code**, from physics to machine learning: equations, derivations, plots, live simulations, code walkthroughs, voice, captions and chapters. Designed so that an AI assistant can do most of the work and check its own results.
 
-**Proof that it works:** [`examples/magnets-to-attention`](examples/magnets-to-attention) is a complete 11½-minute video, *How Magnets Learned to Remember*, from the Ising model through Hopfield networks to transformer attention. Every experiment in it is really computed.
+![Scenes from the example video](docs/media/demo.gif)
 
-## Install
+*From [How Magnets Learned to Remember](examples/magnets-to-attention), an 11½-minute example video made entirely with this repository: the Ising model, Hopfield networks, and transformer attention. Every experiment in it is computed, not drawn.* The finished video is under [Releases](https://github.com/Amirsamandar/explainer-studio/releases).
 
-```bash
-git clone <this repo> && cd explainer-studio
-bash .claude/skills/explainer-video/scripts/setup.sh
-source ~/.venvs/explainer/bin/activate
-```
+## How it works
 
-The script installs ffmpeg, LaTeX and Pango (Ubuntu/Debian, or Homebrew on macOS), the Python package, and the 190 MB voice model. No GPU, account or API key is needed. `explainer doctor` tells you what is missing.
-
-## Make a video
-
-**With Claude.** Open this folder in Claude Code and ask: *"Make a 12-minute video on the renormalisation group for physics undergraduates."* The skill in `.claude/skills/explainer-video` is picked up by itself. To use it elsewhere, run `python tools/build_skill.py` and install `dist/explainer-video.skill`; the engine is packed inside.
-
-**By hand.**
-
-```bash
-explainer new my-topic && cd my-topic
-explainer check               # seconds per scene: stills, layout problems, exact timing
-explainer render -q draft     # 480p, whole video
-explainer render              # 1080p30; also: -q high60, -q 4k
-```
-
-A scene looks like this. `[[flip]]` ties an animation to a spoken word:
+You write scenes with [Manim](https://www.manim.community). Narration sits next to the animation it belongs to, and `[[marks]]` tie an animation to a spoken word:
 
 ```python
 from common import *
 
 class Descent(ExplainerScene):
     def construct(self):
-        with self.say("Flip one spin, [[flip]] and the energy can only go down.") as v:
+        spins = Field(np.random.default_rng(0).choice([-1, 1], (16, 16)), height=4, cmap="spins")
+        law = eq(r"\Delta E = -2\,|h_i| \le 0").next_to(spins, DOWN)
+        with self.say("Flip one spin, [[law]] and the energy can only go down.") as v:
             self.play(FadeIn(spins))
-            v.at("flip")
-            self.play(Write(eq(r"\Delta E = -2\,|h_i| \le 0")))
+            v.at("law")                  # waits for the word
+            self.play(Write(law))
 ```
 
-You get an `.mp4` with chapters and subtitles, an `.srt`, and a chapter list for YouTube.
+The engine speaks the text, times the animation, checks the layout, renders scenes in parallel and joins them into one video.
+
+## Install
+
+```bash
+git clone https://github.com/Amirsamandar/explainer-studio.git
+cd explainer-studio
+bash .claude/skills/explainer-video/scripts/setup.sh
+source ~/.venvs/explainer/bin/activate
+```
+
+The script installs ffmpeg, LaTeX and Pango (with apt or Homebrew), the Python package, and a 190 MB voice model. No GPU, account or API key is needed. Run `explainer doctor` if something seems missing.
+
+## Make a video
+
+### With an AI assistant
+
+Open this folder in Claude Code and ask, for example:
+
+> Make a 12-minute video on the renormalisation group for physics undergraduates.
+
+The [skill](.claude/skills/explainer-video/SKILL.md) in this repository loads by itself. It has the assistant agree on a scene plan with you, write the scenes, run the checks, look at the frames, and render. To use it outside this folder, run `python tools/build_skill.py` and install `dist/explainer-video.skill`; the engine is packed inside.
+
+### By hand
+
+```bash
+explainer new videos/my-topic && cd videos/my-topic
+explainer check               # seconds per scene: stills, layout problems, exact timing
+explainer render -q draft     # 480p, to judge the motion
+explainer render              # 1080p30; also -q high60 and -q 4k
+```
+
+The result is an `.mp4` with chapters and subtitles, an `.srt`, and a chapter list to paste into a YouTube description.
+
+| Command | What it does |
+|---|---|
+| `explainer new NAME` | start a video from a small working template |
+| `explainer check [SCENES]` | report layout and timing problems, make contact sheets |
+| `explainer render [SCENES]` | render what changed and build the video |
+| `explainer say "TEXT"` | show how the voice will pronounce something |
+| `explainer script` | export the narration, to proofread or to record yourself |
+| `explainer strip VIDEO` | evenly spaced frames of a video in one picture |
+| `explainer doctor` | check the installation |
+
+## Components
+
+![Twelve components](docs/media/components.png)
+
+All of these are used in [`examples/gallery`](examples/gallery) and described in the [component reference](.claude/skills/explainer-video/references/components.md). The [story and style guide](.claude/skills/explainer-video/references/story-and-style.md) is about teaching rather than code, and is worth reading even if you never use the engine.
 
 ## Why it holds up at length
 
@@ -50,28 +83,23 @@ You get an `.mp4` with chapters and subtitles, an `.srt`, and a chapter list for
 |---|---|
 | Voice and picture drift apart | Everything is timed from the frame count of the finished clips. A test plays 40 clicks through joined scenes and requires each within 30 ms. |
 | Animations miss the word they belong to | Word times come from the voice model's own phoneme timing. |
-| One change means rendering all over | One clip per scene; only changed scenes are drawn, only changed lines are spoken. |
-| Layout mistakes surface after an hour of rendering | `explainer check` finds overlaps, text off screen or crossed by lines, late cues, black screens and dead air, and makes a contact sheet to look at. |
+| One change means rendering everything again | Each scene is its own clip. Only changed scenes are drawn and only changed lines are spoken. |
+| Layout mistakes surface after a long render | `explainer check` finds text that overlaps, leaves the frame or is crossed by a line, late cues, black screens and dead air. |
 | The narration claims something untrue | Simulations are tested against exact results (Onsager, Ornstein-Uhlenbeck, energy conservation), and scenes can `assert` what the voice says. |
-
-## Contents
-
-```
-src/explainer/     the engine: scene, voice, equations, charts, diagrams, effects, sim, lint, build, cli
-examples/gallery   every component in two minutes
-examples/magnets-to-attention   the full example video
-.claude/skills/explainer-video  the skill: workflow, story and style guide, component reference
-tests/             python -m pytest   (add -m "not slow" to skip rendering)
-```
 
 ## Voices
 
-The default, Kokoro, is free and runs offline. Switch in `video.yaml` to ElevenLabs, to your own recordings (`explainer script` prints the lines to read), or to any program that writes a wav file. ElevenLabs support is written to their documented interface and tested against a stand-in, not yet against the live service.
+The default voice, Kokoro, is free and runs offline. In `video.yaml` you can switch to ElevenLabs, to your own recordings, or to any program that writes a wav file. See the [voice guide](.claude/skills/explainer-video/references/voice.md).
 
 ## Limits
 
-- Drawing is on the CPU: 1080p takes about as long as the video on two cores, 3D scenes about five times longer.
+- Rendering is on the CPU. On two cores, 1080p takes roughly as long as the video lasts, and 3D scenes about five times longer.
 - There is no live preview window; `check` and `strip` take its place.
-- Tested on Linux with Python 3.12 and Manim 0.22. macOS should work; Windows needs WSL.
+- Tested on Linux with Python 3.11 to 3.13 and Manim 0.22. macOS should work but is untested. On Windows, use WSL.
+- ElevenLabs support follows their documented interface and is tested against a stand-in, not yet against the live service.
 
-MIT licence.
+## Credits
+
+The figures and visual language are adapted from the code of [Deepia's DDPM video](https://github.com/ytdeepia/DDPM) (MIT), and several effects are ported from [3Blue1Brown's ManimGL](https://github.com/3b1b/manim) (MIT). This project is not affiliated with either. [CREDITS.md](CREDITS.md) lists what came from where. The code and the example video were written with the help of Claude.
+
+Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Released under the [MIT licence](LICENSE).

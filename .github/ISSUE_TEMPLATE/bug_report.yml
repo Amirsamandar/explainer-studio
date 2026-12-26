@@ -1,0 +1,12 @@
+name: Bug report
+description: Something fails or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: "And what you expected. For a visual problem, add the contact sheet or a frame." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Smallest scene that shows it, render: python }
+  - type: textarea
+    attributes: { label: Output of `explainer doctor`, render: text }
+    validations: { required: true }

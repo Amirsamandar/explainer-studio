@@ -1,6 +1,6 @@
 # How Magnets Learned to Remember
 
-11½ minutes, 11 scenes: Ising model, energy landscapes, Hopfield networks, Hebb's rule, capacity, modern Hopfield networks, attention.
+11½ minutes, 11 scenes: Ising model, energy landscapes, Hopfield networks, Hebb's rule, capacity, modern Hopfield networks, attention. The finished video is under [Releases](https://github.com/Amirsamandar/explainer-studio/releases).
 
 ```bash
 explainer check  --project examples/magnets-to-attention

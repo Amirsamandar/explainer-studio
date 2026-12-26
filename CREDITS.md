@@ -18,4 +18,4 @@ The original states that voiceover and script were removed and that the scenes m
 
 **[3b1b/videos](https://github.com/3b1b/videos)** (CC BY-NC-SA 4.0). Studied for technique only. **No code from it is included**, because its licence would make this whole repository non-commercial. Keep it that way, or relicense knowingly.
 
-**[Manim Community](https://www.manim.community)** (MIT) draws everything. **[Kokoro](https://github.com/thewh1teagle/kokoro-onnx)** speaks; the model is downloaded, not included.
+**[Manim Community](https://www.manim.community)** (MIT) draws everything. **[kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx)** speaks. It is an optional extra (`[voice]`); the model is downloaded on first use and is not part of this repository. It relies on `phonemizer` and eSpeak NG, which are under the GPL. That does not affect the videos you make, but matters if you redistribute a bundle that contains them.
